@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData } from 'vitepress'
+import AboutPage from './AboutPage.vue'
 import ActivityPage from './ActivityPage.vue'
 import ChangelogPage from './ChangelogPage.vue'
 import HomePage from './HomePage.vue'
@@ -19,6 +20,7 @@ const locale = computed(() => resolveLocale(localeIndex.value))
 const t = computed(() => messages[locale.value])
 const canonicalPath = computed(() => (page.value.relativePath ?? '').replace(/^en\//, ''))
 const isHome = computed(() => canonicalPath.value === 'index.md')
+const isAbout = computed(() => canonicalPath.value === 'about.md')
 const isActivity = computed(() => canonicalPath.value === 'activity.md')
 const isChangelog = computed(() => canonicalPath.value === 'changelog.md')
 const docs = computed(() => /^(building|project-docs)\//.test(canonicalPath.value))
@@ -40,7 +42,8 @@ const backHref = computed(() =>
       :docs="docs"
       back
     />
-    <ActivityPage v-if="isActivity" />
+    <AboutPage v-if="isAbout" />
+    <ActivityPage v-else-if="isActivity" />
     <ChangelogPage v-else-if="isChangelog" />
     <div v-else-if="docs" class="docs-layout">
       <aside class="docs-sidebar"><DocsNavigation /></aside>

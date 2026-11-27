@@ -62,6 +62,7 @@ export const messages = {
     header: {
       backToParent: '返回上一级',
       backToHome: '返回首页',
+      about: '关于我们',
       activity: '项目动态',
       openDocsMenu: '打开文档目录',
       closeDocsMenu: '关闭文档目录',
@@ -139,6 +140,7 @@ export const messages = {
     header: {
       backToParent: 'Back',
       backToHome: 'Back to home',
+      about: 'About',
       activity: 'Activity',
       openDocsMenu: 'Open documentation menu',
       closeDocsMenu: 'Close documentation menu',

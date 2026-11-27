@@ -10,6 +10,7 @@ import { MAppBar, MButton, MIconButton, MMenu, MMenuItem } from 'material/vue'
 import lightIcon from '@material-design-icons/svg/outlined/light_mode.svg?raw'
 import darkIcon from '@material-design-icons/svg/outlined/dark_mode.svg?raw'
 import activityIcon from '@material-design-icons/svg/outlined/timeline.svg?raw'
+import infoIcon from '@material-design-icons/svg/outlined/info.svg?raw'
 import translateIcon from '@material-design-icons/svg/outlined/translate.svg?raw'
 import expandMoreIcon from '@material-design-icons/svg/outlined/expand_more.svg?raw'
 import checkIcon from '@material-design-icons/svg/outlined/check.svg?raw'
@@ -37,6 +38,7 @@ const currentLocaleOption = computed(() =>
 )
 const homeHref = computed(() => withBase(localizePath('/', locale.value)))
 const resolvedBackHref = computed(() => withBase(props.backHref ?? localizePath('/', locale.value)))
+const aboutHref = computed(() => withBase(localizePath('/about.html', locale.value)))
 const activityHref = computed(() => withBase(localizePath('/activity.html', locale.value)))
 
 const dark = ref(false)
@@ -147,6 +149,14 @@ onUnmounted(() => {
         <span class="appbar-page-title">{{ pageTitle }}</span>
       </div>
       <template #trailing>
+        <a
+          v-if="home"
+          class="appbar-activity appbar-activity-link"
+          :href="aboutHref"
+        >
+          <span aria-hidden="true" v-html="infoIcon" />
+          {{ t.header.about }}
+        </a>
         <a
           v-if="home"
           class="appbar-activity appbar-activity-link"
